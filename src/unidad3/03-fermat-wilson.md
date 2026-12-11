@@ -17,6 +17,11 @@ Separamos \\(X\\) en dos tipos de secuencias: las **constantes** (\\(x_1=x_2=\cd
 
 Como las órbitas particionan el conjunto de las \\(a^p-a\\) secuencias no constantes en bloques de tamaño exactamente \\(p\\) (regla de la suma), se sigue \\(p \mid (a^p-a)\\), es decir, \\(a^p\equiv a\pmod p\\). \\(\blacksquare\\)
 
+<figure class="figura">
+<img src="../img/unidad3/collares-fermat.svg" alt="Las 32 secuencias de 5 cuentas en dos colores agrupadas en 6 órbitas de rotación de 5 collares y 2 constantes" width="620">
+<figcaption><strong>Figura 3.2.</strong> La demostración del Teorema 3.17 con \(p=5\) y \(a=2\). Cada fila es una órbita bajo la rotación \(\rho\): las 30 secuencias no constantes forman 6 órbitas de exactamente 5 elementos, y las 2 constantes quedan solas. Así \(5\mid 2^5-2\).</figcaption>
+</figure>
+
 **Corolario 3.18.** *Si además \\(p \nmid a\\), entonces \\(a^{p-1}\equiv1\pmod p\\).*
 
 *Demostración.* De \\(a^p\equiv a\pmod p\\), es decir \\(p\mid a(a^{p-1}-1)\\); como \\(p\nmid a\\) y \\(p\\) es primo, el Lema de Euclides (Proposición 2.2) da \\(p\mid(a^{p-1}-1)\\), es decir, \\(a^{p-1}\equiv1\pmod p\\). \\(\blacksquare\\)

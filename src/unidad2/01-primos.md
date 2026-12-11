@@ -38,6 +38,11 @@ usando la hipótesis de inducción y que \\(2^{2^n-1}+1\le 2^{2^n}\\) para \\(n\
 
 Esta cota es muy débil comparada con el comportamiento real (el **Teorema de los Números Primos** da la estimación asintótica mucho más precisa \\(p_n \sim n\ln n\\)), pero tiene la virtud de ser completamente elemental.
 
+<figure class="figura">
+<img src="../img/unidad2/primos-n-ln-n.svg" alt="El primo número n frente a n ln n para n hasta 200 y el cociente de ambos" width="760">
+<figcaption><strong>Figura 2.1.</strong> El \(n\)-ésimo primo \(p_n\) comparado con \(n\ln n\) para \(n\le 200\). El cociente se acerca a 1 con mucha lentitud (en \(n=200\), \(p_{200}=1223\) y el cociente vale cerca de 1.15), muy lejos del crecimiento doble exponencial que permite la cota de la Proposición 2.5.</figcaption>
+</figure>
+
 ## Números primos entre sí
 
 **Definición (recordatorio de la Sección 1.3).** Dos enteros \\(a,b\\) son **primos relativos** o **coprimos** si \\(\gcd(a,b)=1\\). Más generalmente, los enteros \\(a_1,\dots,a_k\\) se dicen **primos relativos dos a dos** si \\(\gcd(a_i,a_j)=1\\) para todo \\(i\neq j\\) (una condición estrictamente más fuerte que \\(\gcd(a_1,\dots,a_k)=1\\); por ejemplo, \\(\gcd(6,10,15)=1\\) pero no son primos relativos dos a dos).
@@ -67,6 +72,11 @@ La validez del algoritmo es consecuencia inmediata del Corolario 2.8: un número
 
 **Ejemplo 2.9.** Para hallar los primos \\(\le 50\\): como \\(\sqrt{50}<8\\), basta tachar los múltiplos propios de \\(2,3,5,7\\). Al terminar, los números no tachados son:
 \\[ 2,3,5,7,11,13,17,19,23,29,31,37,41,43,47. \\]
+
+<figure class="figura">
+<img src="../img/unidad2/criba-50.svg" alt="Cuadrícula del 1 al 50 con los compuestos coloreados según el primo que los tacha primero y los primos enmarcados" width="640">
+<figcaption><strong>Figura 2.2.</strong> La criba de Eratóstenes del Ejemplo 2.9. Cada compuesto se colorea según el primer primo que lo tacha (su menor factor primo). Los múltiplos de 7 que no habían caído antes se reducen a \(49=7^2\), como anticipa la Proposición 2.7; los números enmarcados son los primos menores que 50.</figcaption>
+</figure>
 
 **Ejemplo 2.10.** Para verificar que \\(541\\) es primo (usando el Corolario 2.8), basta comprobar que no es divisible por ningún primo \\(\le\sqrt{541}\approx23.3\\), es decir, por \\(2,3,5,7,11,13,17,19,23\\). Verificando cada caso (los detalles se dejan al lector), ninguno divide a \\(541\\), luego \\(541\\) es primo.
 

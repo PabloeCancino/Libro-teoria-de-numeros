@@ -36,6 +36,11 @@ Para "duplicar" un punto (\\(P+P\\)), se usa la pendiente de la tangente, \\(\la
 
 **Ejemplo 6.22.** En la curva \\(E:y^2=x^3-2x\\) (con \\(A=-2,B=0\\)), el punto \\(P=(2,2)\\) satisface \\(2^2=4\\) y \\(2^3-2\cdot2=8-4=4\\), así que \\(P\in E\\). Calculemos \\(2P=P+P\\): \\(\lambda=\frac{3\cdot4-2}{4}=\frac{10}4=\frac52\\); \\(x_3=\frac{25}4-2-2=\frac94\\); \\(y_3=\frac52\left(2-\frac94\right)-2=\frac52\cdot\left(-\frac14\right)-2=-\frac58-2=-\frac{21}8\\). Así, \\(2P=\left(\frac94,-\frac{21}8\right)\\), que puede verificarse que satisface la ecuación de \\(E\\).
 
+<figure class="figura">
+<img src="../img/unidad6/curva-eliptica.svg" alt="Izquierda: la curva y² = x³ − 2x sobre los reales con la tangente en P = (2, 2). Derecha: los puntos de la misma curva sobre el cuerpo de 23 elementos" width="760">
+<figcaption><strong>Figura 6.2.</strong> La curva \(E:y^2=x^3-2x\) del Ejemplo 6.22. Sobre \(\mathbb{R}\), la tangente en \(P=(2,2)\) corta a \(E\) en un tercer punto, y su reflejo respecto al eje \(x\) es \(2P=\left(\frac94,-\frac{21}8\right)\). Sobre \(\mathbb{F}_{23}\) la curva se vuelve un conjunto finito de puntos sin forma geométrica reconocible, aunque conserva la misma ley de grupo; ese conjunto es el escenario de la sección siguiente.</figcaption>
+</figure>
+
 ## El problema del logaritmo discreto y ECDH
 
 Sobre un **cuerpo finito** \\(\mathbb{F}_p\\) (es decir, trabajando módulo un primo \\(p\\), como en toda la Unidad 5), el conjunto de puntos de una curva elíptica \\(E(\mathbb{F}_p)\\) es un grupo abeliano **finito**. Dado un punto base \\(G\\) y un entero \\(k\\), calcular \\(kG=G+G+\cdots+G\\) (\\(k\\) veces) es rápido mediante duplicación repetida (análogo a la exponenciación rápida mencionada en RSA); pero el problema inverso —dado \\(G\\) y \\(kG\\), encontrar \\(k\\)— el **problema del logaritmo discreto en curvas elípticas** (ECDLP), se considera computacionalmente muy difícil, sin ataques sub-exponenciales conocidos, a diferencia de la factorización de enteros.

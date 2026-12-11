@@ -61,4 +61,9 @@ Sus primeros convergentes son \\(1,\ \frac32,\ \frac75,\ \frac{17}{12},\ \frac{4
 
 **Ejemplo 6.19.** Para \\(d=2\\): usando los convergentes \\(h_n/k_n\\) de \\(\sqrt2=[1;\overline2]\\) calculados arriba, se verifica que \\((h,k)=(3,2)\\) satisface \\(3^2-2\cdot2^2=9-8=1\\): la solución fundamental es \\((x,y)=(3,2)\\). A partir de ella, todas las demás soluciones positivas se obtienen mediante \\(x_n+y_n\sqrt2=(3+2\sqrt2)^n\\), \\(n=1,2,3,\dots\\); por ejemplo, \\((3+2\sqrt2)^2=17+12\sqrt2\\), dando la siguiente solución \\((17,12)\\): en efecto, \\(17^2-2\cdot12^2=289-288=1\\). ✓
 
+<figure class="figura">
+<img src="../img/unidad6/convergentes-pell.svg" alt="Izquierda: los convergentes de raíz de 2 alternan alrededor de su valor. Derecha: soluciones de la ecuación de Pell sobre la hipérbola" width="760">
+<figcaption><strong>Figura 6.1.</strong> A la izquierda, los convergentes de \(\sqrt2=[1;\overline2]\) del Ejemplo 6.16 quedan alternadamente por debajo y por encima de \(\sqrt2\), cada vez más cerca. A la derecha, las soluciones \((3,2)\), \((17,12)\) y \((99,70)\) de \(x^2-2y^2=1\) del Ejemplo 6.19 son puntos enteros de la hipérbola, y sus cocientes \(x/y\) son convergentes de \(\sqrt2\).</figcaption>
+</figure>
+
 La ecuación de Pell tiene una historia milenaria (India, siglo VII, con Brahmagupta; Europa, siglo XVII, con Fermat retando a sus contemporáneos ingleses a resolverla) y aparece hoy en día en problemas de teoría algebraica de números relacionados con unidades de anillos de enteros cuadráticos, un tema que se estudia en cursos de álgebra y teoría de números avanzada.

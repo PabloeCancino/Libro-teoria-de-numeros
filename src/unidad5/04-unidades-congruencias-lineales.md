@@ -13,6 +13,11 @@ La cardinalidad \\(|\mathbb{Z}_n^\ast|=\varphi(n)\\) es entonces inmediata de la
 
 **Observación 5.23.** El conjunto \\(\mathbb{Z}_n^\ast\\), con la multiplicación módulo \\(n\\), forma un **grupo abeliano finito** de orden \\(\varphi(n)\\) (cerradura: producto de unidades es unidad, por la Proposición 1.19(vi)-tipo argumento con primos; asociatividad y conmutatividad heredadas de \\(\mathbb{Z}\\); neutro \\(1\\); inversos por la Proposición 5.22). El Teorema de Euler (Teorema 5.10) es, en este lenguaje, la afirmación de que **todo elemento de un grupo finito de orden \\(m\\) satisface \\(g^m=e\\)** (el elemento neutro), aplicada a \\(\mathbb{Z}_n^\ast\\); esta es una de las conexiones más directas entre la teoría de números elemental y la teoría de grupos, que se explora con más profundidad en cursos de álgebra abstracta.
 
+<figure class="figura">
+<img src="../img/unidad5/unidades-modulo-12.svg" alt="Tabla de multiplicar módulo 12 con las unidades 1, 5, 7 y 11 resaltadas" width="520">
+<figcaption><strong>Figura 5.2.</strong> Tabla de multiplicar de \(\mathbb{Z}_{12}\). Las unidades \(1,5,7,11\) (en azul) son las clases con \(\gcd(a,12)=1\), y hay \(\varphi(12)=4\). Cada fila de una unidad contiene un 1 (su inverso, en naranja), y los productos entre unidades vuelven a ser unidades. Las filas de los demás elementos nunca alcanzan el 1.</figcaption>
+</figure>
+
 ## Congruencias lineales
 
 **Definición.** Una **congruencia lineal** es una expresión de la forma \\(ax\equiv b\pmod n\\), donde \\(a,b,n\\) son enteros dados (\\(n>0\\), \\(a\ne0\\)) y \\(x\\) es la incógnita. Dos soluciones \\(x_1,x_2\\) se consideran **la misma solución** si \\(x_1\equiv x_2\pmod n\\); así, "el número de soluciones" de una congruencia lineal se entiende siempre como el número de soluciones incongruentes módulo \\(n\\), es decir, distintas dentro de un sistema completo de residuos.

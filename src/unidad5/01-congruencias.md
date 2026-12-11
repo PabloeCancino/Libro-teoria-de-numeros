@@ -6,6 +6,11 @@
 \\[ a \equiv b \pmod n, \\]
 si \\(n \mid (a-b)\\), es decir, si \\(a\\) y \\(b\\) dejan el mismo residuo al dividirse entre \\(n\\) (esto último se justifica en la Proposición 5.3). Si \\(n\nmid(a-b)\\), escribimos \\(a\not\equiv b\pmod n\\).
 
+<figure class="figura">
+<img src="../img/unidad5/reloj-modulo-5.svg" alt="Reloj con las cinco clases de residuos módulo 5 y algunos enteros de cada clase" width="420">
+<figcaption><strong>Figura 5.1.</strong> Las clases de congruencia módulo 5 como posiciones de un reloj. Junto a cada residuo aparecen otros enteros de su clase; por ejemplo, \(-8\equiv-3\equiv7\equiv12\equiv2\pmod5\). Sumar 5 da una vuelta completa y regresa a la misma posición.</figcaption>
+</figure>
+
 ## Propiedades elementales
 
 **Proposición 5.1.** *Fijado un entero \\(n>0\\) y dados enteros \\(a,b,c,d\\), se cumple:*

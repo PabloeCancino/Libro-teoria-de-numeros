@@ -33,6 +33,11 @@ El lado derecho es claramente divisible por \\(p\\). Como \\(1\le k\le p-1\\), n
 
 **Ejemplo 3.12.** La fila \\(n=7\\) del triángulo de Pascal es \\(1,7,21,35,35,21,7,1\\); en efecto, \\(7\\) divide a \\(7,21,35\\) (todas las entradas interiores), consistente con la Proposición 3.11.
 
+<figure class="figura">
+<img src="../img/unidad3/pascal-modulo-p.svg" alt="Triángulo de Pascal coloreado: azul si el coeficiente no es divisible por p, gris si lo es, para p igual a 2, 5 y 7" width="760">
+<figcaption><strong>Figura 3.1.</strong> Triángulo de Pascal con cada \(\binom nk\) en azul si \(p\nmid\binom nk\) y en gris si \(p\mid\binom nk\). La fila \(n=p\), marcada a la izquierda, tiene azul solo en los extremos, como afirma la Proposición 3.11. Los triángulos grises que se repiten muestran que la divisibilidad por \(p\) sigue un patrón regular.</figcaption>
+</figure>
+
 **Corolario 3.13 (congruencia de Frobenius / "sueño del estudiante de primer año").** *Si \\(p\\) es primo, entonces para cualesquiera enteros \\(x,y\\),*
 \\[ (x+y)^p \equiv x^p+y^p \pmod p. \\]
 

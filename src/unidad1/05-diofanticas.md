@@ -56,6 +56,11 @@ La ecuación \\(x^2+y^2=z^2\\) es un ejemplo de **ecuación diofántica cuadrát
 
 **Ejemplo 1.38.** Con \\((m,n)=(2,1)\\): \\((x,y,z)=(3,4,5)\\). Con \\((m,n)=(3,2)\\): \\((5,12,13)\\). Con \\((m,n)=(4,1)\\): \\((15,8,17)\\). Con \\((m,n)=(4,3)\\): \\((7,24,25)\\). Toda terna pitagórica (no necesariamente primitiva) se obtiene multiplicando una terna primitiva por un entero positivo \\(k\\): \\((kx,ky,kz)\\); por ejemplo, \\((6,8,10)=2\cdot(3,4,5)\\).
 
+<figure class="figura">
+<img src="../img/unidad1/diofanticas.svg" alt="Izquierda: puntos enteros sobre la recta 72x+28y=8. Derecha: tres puntos racionales del círculo unitario unidos con (−1, 0)" width="760">
+<figcaption><strong>Figura 1.3.</strong> A la izquierda, las soluciones enteras de \(72x+28y=8\) (Ejemplo 1.34) son puntos de la recta igualmente espaciados; pasar de \(t\) a \(t+1\) avanza \(7\) en \(x\) y retrocede \(18\) en \(y\). A la derecha, las ternas del Ejemplo 1.38 divididas entre \(z\) son puntos racionales de \(x^2+y^2=1\), y cada uno se alcanza con una recta desde \((-1,0)\) de pendiente \(n/m\).</figcaption>
+</figure>
+
 **Corolario 1.39 (caso particular del Último Teorema de Fermat).** *No existen enteros positivos \\(x,y,z\\) tales que \\(x^4+y^4=z^4\\).*
 
 La demostración, debida esencialmente al propio Fermat mediante su método de "descenso infinito" (una aplicación refinada del Principio del Buen Orden discutido en la Sección 1.1), se propone como problema guiado en los ejercicios de esta unidad. El caso general del Último Teorema de Fermat —que \\(x^n+y^n=z^n\\) no tiene soluciones positivas para ningún \\(n\ge3\\)— permaneció como uno de los problemas abiertos más célebres de las matemáticas durante más de 350 años, hasta su demostración por Andrew Wiles en 1994; en la Unidad 6 se ofrece una breve panorámica de las ideas (curvas elípticas y formas modulares) detrás de esta demostración.
