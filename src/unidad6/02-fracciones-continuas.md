@@ -55,6 +55,8 @@ Sus primeros convergentes son \\(1,\ \frac32,\ \frac75,\ \frac{17}{12},\ \frac{4
 
 ## Aplicación: la ecuación de Pell
 
+La ecuación de Pell apareció ya en la Sección 1.5, donde se llega a ella con el problema del triángulo de Brahmagupta (triángulos de lados enteros consecutivos y área entera). Allí se resolvió por completo el caso \\(x^2-3y^2=1\\) (Teorema 1.42) y se vio que sus soluciones son los convergentes de índice impar de \\(\sqrt3=[1;\overline{1,2}]\\) (Proposición 1.44). Aquí se presenta el enunciado general.
+
 **Definición.** La **ecuación de Pell** es \\(x^2-dy^2=1\\), donde \\(d\\) es un entero positivo que no es un cuadrado perfecto, y se buscan soluciones \\((x,y)\in\mathbb{Z}^2\\).
 
 **Teorema 6.18 (sin demostración completa).** *La ecuación de Pell \\(x^2-dy^2=1\\) siempre tiene soluciones no triviales (\\(y\ne0\\)), y todas ellas se obtienen a partir de los convergentes de la fracción continua (periódica, por el Teorema 6.17) de \\(\sqrt d\\).*

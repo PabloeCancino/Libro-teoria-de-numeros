@@ -8,7 +8,7 @@ Este libro nace del curso-taller *Teoría de Números* que se imparte en el Prog
 
 El texto sigue las cinco unidades del programa oficial:
 
-1. **El anillo de los enteros ℤ.** Se construyen desde los axiomas de Peano el principio de inducción y el buen orden, y sobre esa base la divisibilidad, el máximo común divisor, el mínimo común múltiplo, el algoritmo de Euclides, el teorema de Bézout y las ecuaciones diofánticas lineales y cuadráticas.
+1. **El anillo de los enteros ℤ.** Se construyen desde los axiomas de Peano el principio de inducción y el buen orden, y sobre esa base la divisibilidad, el máximo común divisor, el mínimo común múltiplo, el algoritmo de Euclides, el teorema de Bézout y las ecuaciones diofánticas lineales y cuadráticas; entre estas últimas, las ternas pitagóricas y el triángulo de Brahmagupta, que sirve de puerta de entrada a la ecuación de Pell.
 2. **Primalidad.** Números primos, la criba de Eratóstenes, el Teorema Fundamental de la Aritmética y métodos elementales de factorización.
 3. **Elementos de combinatoria.** Conjuntos finitos, combinaciones, permutaciones y el triángulo de Pascal, con sus aplicaciones a la teoría de números —en particular, demostraciones combinatorias de los teoremas de Fermat y Wilson.
 4. **Funciones aritméticas.** Las funciones σ, d, la función φ de Euler y la función de Möbius, junto con los números perfectos y de Mersenne.
