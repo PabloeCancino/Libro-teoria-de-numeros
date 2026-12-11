@@ -8,3 +8,6 @@ Thumbs.db
 # Archivos temporales de editores
 *.swp
 *~
+
+# Caché de Python
+__pycache__/
