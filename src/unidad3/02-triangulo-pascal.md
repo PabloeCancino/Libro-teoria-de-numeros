@@ -9,15 +9,17 @@
 
 Esta identidad, junto con \\(\binom n0=\binom nn=1\\), permite calcular todos los coeficientes binomiales recursivamente, disponiéndolos en el **triángulo de Pascal**:
 
-```
-n=0:            1
-n=1:           1 1
-n=2:          1 2 1
-n=3:         1 3 3 1
-n=4:        1 4 6 4 1
-n=5:       1 5 10 10 5 1
-n=6:      1 6 15 20 15 6 1
-```
+\\[
+\begin{array}{rccccccccccccc}
+n=0: &  &  &  &  &  &  & 1 &  &  &  &  &  &  \\\\
+n=1: &  &  &  &  &  & 1 &  & 1 &  &  &  &  &  \\\\
+n=2: &  &  &  &  & 1 &  & 2 &  & 1 &  &  &  &  \\\\
+n=3: &  &  &  & 1 &  & 3 &  & 3 &  & 1 &  &  &  \\\\
+n=4: &  &  & 1 &  & 4 &  & 6 &  & 4 &  & 1 &  &  \\\\
+n=5: &  & 1 &  & 5 &  & 10 &  & 10 &  & 5 &  & 1 &  \\\\
+n=6: & 1 &  & 6 &  & 15 &  & 20 &  & 15 &  & 6 &  & 1
+\end{array}
+\\]
 
 donde la entrada en la fila \\(n\\), posición \\(k\\) (contando desde \\(0\\)), es \\(\binom nk\\), y cada entrada interior es la suma de las dos que están inmediatamente arriba de ella, conforme al Teorema 3.10. Este triángulo era conocido en distintas culturas mucho antes de Pascal —en China se le atribuye a Yang Hui (s. XIII), y en Persia a Al-Karají (s. X-XI)— pero el nombre "triángulo de Pascal" honra el tratado sistemático que Blaise Pascal escribió sobre él en 1654, incluyendo su relación con la probabilidad y con el teorema del binomio.
 
