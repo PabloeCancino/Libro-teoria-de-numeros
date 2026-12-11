@@ -85,11 +85,11 @@ a1.axvline(0, color=TEXTO_2, lw=0.6)
 a1.set_xlabel("x")
 a1.set_ylabel("y")
 a1.set_title("72x + 28y = 8: (x, y) = (4 + 7t, −10 − 18t)", color=TEXTO, fontsize=10.5)
-ang = np.linspace(0, np.pi / 2, 200)
+ang = np.linspace(0, np.pi, 400)  # semicírculo superior: incluye (−1, 0), de donde salen las secantes
 a2.plot(np.cos(ang), np.sin(ang), color=TEXTO_2, lw=1.2)
 a2.scatter([-1], [0], s=40, color=TEXTO, zorder=4)
 a2.text(-1, -0.08, "(−1, 0)", ha="center", va="top", fontsize=9.5, color=TEXTO)
-for (m, nn), desp in zip([(2, 1), (3, 2), (4, 1)], [(0.04, 0.0), (-0.05, -0.1), (0.04, -0.02)]):
+for (m, nn), desp in zip([(2, 1), (3, 2), (4, 1)], [(0.04, 0.0), (0.04, 0.03), (0.04, -0.02)]):
     tt = nn / m
     px, py = (1 - tt * tt) / (1 + tt * tt), 2 * tt / (1 + tt * tt)
     x, y, z = m * m - nn * nn, 2 * m * nn, m * m + nn * nn
@@ -97,7 +97,7 @@ for (m, nn), desp in zip([(2, 1), (3, 2), (4, 1)], [(0.04, 0.0), (-0.05, -0.1), 
     a2.scatter([px], [py], s=45, color=NARANJA, edgecolor="white", zorder=4)
     a2.text(px + desp[0], py + desp[1], f"({x}/{z}, {y}/{z})", fontsize=9.5, color=TEXTO,
             ha="right" if desp[0] < 0 else "left")
-a2.text(-1.0, 0.62, "pendientes n/m:\n1/2, 2/3 y 1/4", fontsize=9.5, color=TEXTO_2)
+a2.text(0.15, -0.11, "pendientes n/m: 1/2, 2/3 y 1/4", ha="center", va="center", fontsize=9.5, color=TEXTO_2)
 a2.axhline(0, color=TEXTO_2, lw=0.6)
 a2.set_xlim(-1.1, 1.35)
 a2.set_ylim(-0.2, 1.1)
