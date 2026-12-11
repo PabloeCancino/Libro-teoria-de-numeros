@@ -25,7 +25,7 @@ Este libro de texto está vinculado formal y didácticamente con la aplicación 
 
 ## Estructura del libro
 
-- **Unidad 1.** El anillo de los enteros ℤ (axiomas de Peano, inducción, buen orden, divisibilidad, MCD/MCM, algoritmo de Euclides, Bézout, ecuaciones diofánticas).
+- **Unidad 1.** El anillo de los enteros ℤ (axiomas de Peano, inducción, buen orden, divisibilidad, MCD/MCM, algoritmo de Euclides, Bézout, ecuaciones diofánticas lineales y cuadráticas: ternas pitagóricas, triángulo de Brahmagupta y ecuación de Pell).
 - **Unidad 2.** Primalidad (números primos, criba de Eratóstenes, Teorema Fundamental de la Aritmética, factorización).
 - **Unidad 3.** Elementos de combinatoria (conjuntos finitos, permutaciones, combinaciones, triángulo de Pascal, Fermat y Wilson por combinatoria).
 - **Unidad 4.** Funciones aritméticas (σ, d, números perfectos y de Mersenne, φ de Euler, función de Möbius).

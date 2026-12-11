@@ -3,6 +3,7 @@
 1.1 Algoritmo de la división con a = −37, b = 5 (ejemplo 1.14): src/img/unidad1/algoritmo-division.svg
 1.2 Algoritmo de Euclides como teselado (ejemplo 1.26): src/img/unidad1/euclides-cuadrados.svg
 1.3 Soluciones de 72x + 28y = 8 y ternas pitagóricas (ejemplos 1.34 y 1.38): src/img/unidad1/diofanticas.svg
+1.4 El triángulo de Brahmagupta 13, 14, 15 y las soluciones de x² − 3y² = 1 (ejemplo 1.48, teorema 1.42): src/img/unidad1/brahmagupta.svg
 2.2 Criba de Eratóstenes hasta 50 (ejemplo 2.9): src/img/unidad2/criba-50.svg
 2.1 El n-ésimo primo frente a n ln n (sección 2.1): src/img/unidad2/primos-n-ln-n.svg
 """
@@ -10,7 +11,7 @@
 from math import isqrt, log
 
 import numpy as np
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Polygon, Rectangle
 
 from estilo import AMARILLO, AQUA, AZUL, NARANJA, ROSA, TEXTO, TEXTO_2, guardar, plt
 
@@ -105,6 +106,48 @@ a2.set_aspect("equal")
 a2.set_title("Ternas (3, 4, 5), (5, 12, 13), (15, 8, 17)\ncomo puntos racionales del círculo", color=TEXTO, fontsize=10.5)
 fig.subplots_adjust(wspace=0.28)
 guardar(fig, 1, "diofanticas")
+
+# --- Figura 1.4 ---------------------------------------------------------------
+x, y = 7, 4  # triángulo 13, 14, 15
+pie, h = x - 2, 3 * y
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.8, 4.0), gridspec_kw={"width_ratios": [1.15, 1]})
+O, B, C, H = (0, 0), (2 * x, 0), (pie, h), (pie, 0)
+a1.add_patch(Polygon([O, H, C], closed=True, facecolor="#cce3fd", edgecolor="none"))
+a1.add_patch(Polygon([H, B, C], closed=True, facecolor="#fde0d0", edgecolor="none"))
+a1.add_patch(Polygon([O, B, C], closed=True, fill=False, edgecolor=TEXTO, lw=1.8))
+a1.plot([pie, pie], [0, h], color=TEXTO_2, lw=1.4, ls=(0, (5, 3)))
+a1.add_patch(Rectangle((pie, 0), 0.55, 0.55, fill=False, edgecolor=TEXTO_2, lw=1))
+a1.text(pie / 2, -0.75, "x − 2 = 5", ha="center", va="top", fontsize=10.5, color=AZUL)
+a1.text(pie + (2 * x - pie) / 2, -0.75, "x + 2 = 9", ha="center", va="top", fontsize=10.5, color=NARANJA)
+a1.text(x, -2.3, "2x = 14", ha="center", va="top", fontsize=10.5, color=TEXTO)
+a1.text(pie / 2 - 0.5, h / 2 + 0.4, "2x − 1 = 13", ha="right", va="center", fontsize=10.5, color=TEXTO)
+a1.text(pie + (2 * x - pie) / 2 + 0.5, h / 2 + 0.4, "2x + 1 = 15", ha="left", va="center", fontsize=10.5,
+        color=TEXTO)
+a1.text(pie + 0.3, h * 0.42, "3y = 12", ha="left", va="center", fontsize=10.5, color=TEXTO_2)
+a1.set_xlim(-4.5, 18.5)
+a1.set_ylim(-3.4, 13.2)
+a1.set_aspect("equal")
+a1.axis("off")
+a1.set_title("13, 14, 15 = (5, 12, 13) ∪ (9, 12, 15)", color=TEXTO, fontsize=10.5)
+xs = np.linspace(1, 9, 600)
+a2.plot(xs, np.sqrt((xs**2 - 1) / 3), color=AZUL, lw=1.8)
+a2.plot([0, 9], [0, 9 / np.sqrt(3)], color=TEXTO_2, lw=0.9, ls=":")
+a2.text(8.9, 9 / np.sqrt(3) + 0.15, "asíntota y = x/√3", ha="right", va="bottom", fontsize=9.5, color=TEXTO_2)
+etiquetas = {(1, 0): (0.3, 0.1, "left", "(1, 0) trivial"), (2, 1): (0.3, -0.15, "left", "(2, 1)"),
+             (7, 4): (-0.3, 0.2, "right", "(7, 4)")}
+for (xs_, ys_), (dx, dy, ha, txt) in etiquetas.items():
+    trivial = ys_ == 0
+    a2.scatter([xs_], [ys_], s=55, zorder=3, color="white" if trivial else NARANJA,
+               edgecolor=NARANJA, lw=1.4)
+    a2.text(xs_ + dx, ys_ + dy, txt, ha=ha, va="center", fontsize=10, color=TEXTO_2 if trivial else TEXTO)
+a2.set_xlim(0, 9.2)
+a2.set_ylim(-0.4, 5.8)
+a2.set_aspect("equal")
+a2.set_xlabel("x")
+a2.set_ylabel("y")
+a2.set_title("x² − 3y² = 1", color=TEXTO)
+fig.subplots_adjust(wspace=0.2)
+guardar(fig, 1, "brahmagupta")
 
 # --- Figura 2.2 (criba) ---------------------------------------------------------------
 fig, ax = plt.subplots(figsize=(8.0, 4.4))
