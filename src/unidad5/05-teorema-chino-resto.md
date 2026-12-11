@@ -94,3 +94,42 @@ pues \\(1541-840=701\\). Por tanto, la solución del sistema original es \\(x\eq
 **Ejemplo 5.29 (el problema clásico chino, versión simplificada).** *Un grupo de soldados se forma en filas de 3 y sobran 2; se forma en filas de 5 y sobran 3; se forma en filas de 7 y sobran 2. ¿Cuántos soldados hay, como mínimo (mayor que cero)?* Se busca \\(x\\) con \\(x\equiv2\pmod3\\), \\(x\equiv3\pmod5\\), \\(x\equiv2\pmod7\\). Con \\(N=105\\), \\(N_1=35,N_2=21,N_3=15\\); los inversos son \\(x_1=2\\) (pues \\(35\equiv2\pmod3\\) y \\(2\cdot2=4\equiv1\\)), \\(x_2=1\\) (pues \\(21\equiv1\pmod5\\)), \\(x_3=1\\) (pues \\(15\equiv1\pmod7\\)). Entonces \\(x_0\equiv35\cdot2\cdot2+21\cdot1\cdot3+15\cdot1\cdot2=140+63+30=233\equiv23\pmod{105}\\). La menor solución positiva es \\(23\\) soldados.
 
 El Teorema Chino del Resto tiene aplicaciones que van mucho más allá de acertijos recreativos: es la base de algoritmos eficientes de cómputo modular (por ejemplo, para acelerar operaciones en el criptosistema RSA, calculando módulo \\(p\\) y módulo \\(q\\) por separado en vez de módulo \\(n=pq\\) directamente), y ya se usó, sin demostrarlo explícitamente entonces, en la demostración de la multiplicatividad de la función φ de Euler (Teorema 4.13 de la Unidad 4).
+
+## Módulos que no son coprimos dos a dos
+
+El Ejemplo 5.28 resolvió un sistema con módulos no coprimos descomponiéndolos en potencias de primos. El siguiente teorema dice con exactitud cuándo un sistema así tiene solución y en qué sentido es única.
+
+**Teorema (Teorema Chino del Resto generalizado).** *Sean \\(n_1,\dots,n_r\\) enteros positivos, no necesariamente coprimos. El sistema*
+\\[ x\equiv a_i\pmod{n_i}, \qquad i=1,\dots,r, \\]
+*tiene solución si y solo si \\(\gcd(n_i,n_j)\mid a_i-a_j\\) para todo par \\(i<j\\). En ese caso, la solución es única módulo \\(M=\mathrm{mcm}(n_1,\dots,n_r)\\).*
+
+*Demostración.* *Necesidad.* Si \\(x\\) es solución y \\(d=\gcd(n_i,n_j)\\), entonces \\(d\mid n_i\mid x-a_i\\) y \\(d\mid n_j\mid x-a_j\\), luego \\(d\\) divide a \\((x-a_j)-(x-a_i)=a_i-a_j\\).
+
+*Unicidad.* Dos soluciones \\(x,y\\) cumplen \\(n_i\mid x-y\\) para todo \\(i\\); es decir, \\(x-y\\) es múltiplo común de los \\(n_i\\), y por la Proposición 1.24(iv) (extendida a varios enteros), \\(M\mid x-y\\). Recíprocamente, si \\(x\\) es solución y \\(y\equiv x\pmod M\\), también \\(y\\) es solución, pues cada \\(n_i\\) divide a \\(M\\).
+
+*Suficiencia para dos congruencias.* Sean \\(x\equiv a_1\pmod{n_1}\\), \\(x\equiv a_2\pmod{n_2}\\) y \\(d=\gcd(n_1,n_2)\mid a_2-a_1\\). Buscamos \\(x=a_1+n_1t\\), que cumple la primera; la segunda pide \\(n_1t\equiv a_2-a_1\pmod{n_2}\\), congruencia lineal que tiene solución por la Proposición 5.24, pues \\(d\mid a_2-a_1\\).
+
+*Suficiencia en general.* Por inducción sobre \\(r\\). Supongamos que \\(x_0\\) resuelve las primeras \\(r-1\\) congruencias; por la unicidad, estas equivalen a \\(x\equiv x_0\pmod L\\), con \\(L=\mathrm{mcm}(n_1,\dots,n_{r-1})\\). Por el caso de dos congruencias, basta ver que \\(\gcd(L,n_r)\mid x_0-a_r\\). Para cada \\(i<r\\), sea \\(g_i=\gcd(n_i,n_r)\\); como \\(x_0-a_r=(x_0-a_i)+(a_i-a_r)\\), con \\(g_i\mid n_i\mid x_0-a_i\\) y \\(g_i\mid a_i-a_r\\) por hipótesis, se tiene \\(g_i\mid x_0-a_r\\), y por tanto \\(\mathrm{mcm}(g_1,\dots,g_{r-1})\mid x_0-a_r\\). Falta ver que \\(\gcd(L,n_r)=\mathrm{mcm}(g_1,\dots,g_{r-1})\\). Por el Teorema Fundamental de la Aritmética basta comparar exponentes: si un primo \\(p\\) aparece con exponente \\(e_i\\) en \\(n_i\\) y \\(f\\) en \\(n_r\\), su exponente en \\(\gcd(L,n_r)\\) es \\(\min(\max_ie_i,\ f)\\), y en \\(\mathrm{mcm}(g_1,\dots,g_{r-1})\\) es \\(\max_i\min(e_i,f)\\); ambos números coinciden, porque los dos son iguales a \\(f\\) si algún \\(e_i\ge f\\), y a \\(\max_ie_i\\) en caso contrario. \\(\blacksquare\\)
+
+**Observación (el método de reducción).** En la práctica se procede como en el Ejemplo 5.28. Se descompone cada módulo en potencias de primos (Proposición 5.7) y, para cada primo, se conserva la congruencia de mayor potencia. La condición del teorema garantiza que las congruencias de potencias menores sean consecuencia de esa, de modo que se eliminan por redundantes; si alguna la contradice, el sistema no tiene solución. Los módulos que quedan son coprimos dos a dos, su producto es \\(M\\), y se aplica el Teorema 5.27.
+
+**Ejemplo.** Resolvamos
+\\[
+\begin{cases}
+x\equiv5\pmod{12}\\\\
+x\equiv11\pmod{18}\\\\
+x\equiv2\pmod{15}
+\end{cases}
+\\]
+
+*Existencia.* \\(\gcd(12,18)=6\\) divide a \\(11-5=6\\); \\(\gcd(12,15)=3\\) divide a \\(2-5=-3\\); \\(\gcd(18,15)=3\\) divide a \\(2-11=-9\\). Hay solución, única módulo \\(M=\mathrm{mcm}(12,18,15)=180\\).
+
+*Reducción.* Con \\(12=4\cdot3\\), \\(18=2\cdot9\\) y \\(15=3\cdot5\\):
+\\[ x\equiv1\ (4),\ x\equiv2\ (3); \qquad x\equiv1\ (2),\ x\equiv2\ (9); \qquad x\equiv2\ (3),\ x\equiv2\ (5). \\]
+Para el primo \\(2\\) se conserva \\(x\equiv1\pmod4\\), que implica \\(x\equiv1\pmod2\\); para el \\(3\\), \\(x\equiv2\pmod9\\), que implica las dos congruencias \\(x\equiv2\pmod3\\). Queda el sistema \\(x\equiv1\pmod4\\), \\(x\equiv2\pmod9\\), \\(x\equiv2\pmod5\\).
+
+*Solución.* Las dos últimas equivalen a \\(x\equiv2\pmod{45}\\) (Proposición 5.7). Entre \\(2,47,92,137\\), los representantes módulo \\(180\\), solo \\(137\equiv1\pmod4\\). Por lo tanto \\(x\equiv137\pmod{180}\\), y la solución general es \\(x=137+180k\\), \\(k\in\mathbb{Z}\\).
+
+*Comprobación en el sistema original:* \\(137=12\cdot11+5=18\cdot7+11=15\cdot9+2\\). ✓
+
+En cambio, el sistema \\(x\equiv1\pmod6\\), \\(x\equiv2\pmod4\\) no tiene solución: \\(\gcd(6,4)=2\\) no divide a \\(2-1=1\\) (la primera congruencia exige \\(x\\) impar y la segunda, \\(x\\) par).
