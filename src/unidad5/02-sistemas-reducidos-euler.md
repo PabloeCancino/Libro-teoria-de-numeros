@@ -37,4 +37,14 @@ Sea \\(P=r_1r_2\cdots r_{\varphi(n)}\\). Como cada \\(r_i\\) es coprimo con \\(n
 
 **Ejemplo 5.12.** Calculemos los dos últimos dígitos de \\(3^{1000}\\), es decir, \\(3^{1000}\bmod100\\). Como \\(\gcd(3,100)=1\\) y \\(\varphi(100)=\varphi(2^2\cdot5^2)=100\cdot\frac12\cdot\frac45=40\\), el Teorema de Euler da \\(3^{40}\equiv1\pmod{100}\\). Como \\(1000=40\cdot25\\), se sigue \\(3^{1000}=(3^{40})^{25}\equiv1\pmod{100}\\): los dos últimos dígitos de \\(3^{1000}\\) son \\(01\\).
 
+**Observación (cuando la base no es coprima con el módulo).** La hipótesis \\(\gcd(a,n)=1\\) del Teorema de Euler no puede omitirse. Si \\(d=\gcd(a,n)>1\\), ninguna potencia \\(a^k\\) con \\(k\ge1\\) es congruente con \\(1\\) módulo \\(n\\): de \\(n\mid a^k-1\\) se seguiría que \\(d\\) divide a \\(a^k-1\\) y también a \\(a^k\\), luego a \\(1\\). En ese caso se separa el módulo en factores coprimos, se trabaja con cada uno por separado (Proposición 5.7) y los resultados se recombinan, como en el Teorema Chino del Resto (Sección 5.5).
+
+**Ejemplo (dos últimas cifras con base no coprima).** Calculemos \\(38^{157}\bmod100\\). Aquí \\(\gcd(38,100)=2\\), así que Euler no se aplica módulo \\(100\\). Separamos \\(100=4\cdot25\\), con \\(\gcd(4,25)=1\\).
+
+- *Módulo \\(4\\).* \\(38\equiv2\\), y como \\(157\ge2\\), \\(38^{157}\equiv2^{157}=4\cdot2^{155}\equiv0\pmod4\\).
+- *Módulo \\(25\\).* Ahora \\(\gcd(38,25)=1\\), \\(38\equiv13\\) y \\(\varphi(25)=20\\). Como \\(157=7\cdot20+17\\), Euler da \\(38^{157}\equiv13^{17}\pmod{25}\\). Elevando al cuadrado sucesivamente: \\(13^2=169\equiv19\\), \\(13^4\equiv19^2=361\equiv11\\), \\(13^8\equiv11^2=121\equiv21\\), \\(13^{16}\equiv21^2=441\equiv16\\), y \\(13^{17}\equiv16\cdot13=208\equiv8\pmod{25}\\).
+- *Recombinación.* Buscamos \\(x\in\\{0,\dots,99\\}\\) con \\(x\equiv0\pmod4\\) y \\(x\equiv8\pmod{25}\\). Los candidatos de la segunda condición son \\(8,33,58,83\\), y solo \\(8\\) es múltiplo de \\(4\\).
+
+Por lo tanto \\(38^{157}\equiv8\pmod{100}\\): las dos últimas cifras son \\(08\\).
+
 El Teorema de Euler es, como veremos en la siguiente sección, una generalización estricta del Pequeño Teorema de Fermat (que corresponde al caso \\(n=p\\) primo, donde \\(\varphi(p)=p-1\\)), y es la base teórica del criptosistema RSA, que se presenta en la Unidad 6.

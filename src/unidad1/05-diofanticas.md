@@ -219,7 +219,7 @@ una fracción continua periódica de periodo \\(2\\) (el teorema de Lagrange, Te
 | 10 | 2 | 989/571 | −2 |
 | 11 | 1 | 1351/780 | 1 |
 
-Los convergentes de índice impar, \\(2/1,\ 7/4,\ 26/15,\ 97/56,\dots\\), dan exactamente las soluciones del Teorema 1.42; los de índice par dan el valor \\(-2\\). En general se sabe que si el periodo \\(L\\) de \\(\sqrt d\\) es par, las soluciones de \\(x^2-dy^2=1\\) son los convergentes de índices \\(L-1,\ 2L-1,\ 3L-1,\dots\\) (Sección 6.2 y bibliografía). Aquí \\(L=2\\), y los índices son \\(1,3,5,\dots\\). Para \\(d=3\\) ese patrón puede demostrarse directamente:
+Los convergentes de índice impar, \\(2/1,\ 7/4,\ 26/15,\ 97/56,\dots\\), dan exactamente las soluciones del Teorema 1.42; los de índice par dan el valor \\(-2\\). En general se sabe que si el periodo \\(L\\) de \\(\sqrt d\\) es par, las soluciones de \\(x^2-dy^2=1\\) son los convergentes de índices \\(L-1,\ 2L-1,\ 3L-1,\dots\\) (véase la bibliografía). Aquí \\(L=2\\), y los índices son \\(1,3,5,\dots\\). Para \\(d=3\\) ese patrón puede demostrarse directamente:
 
 **Proposición 1.44.** *Para todo \\(n\ge1\\),*
 \\[ h_{2n-1}=x_n,\quad k_{2n-1}=y_n, \qquad h_{2n}=x_n+3y_n,\quad k_{2n}=x_n+y_n. \\]

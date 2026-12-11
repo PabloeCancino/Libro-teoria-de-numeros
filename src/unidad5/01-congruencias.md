@@ -60,6 +60,51 @@ Este resultado no es más que la traducción, al lenguaje de congruencias, del h
 
 *Demostración.* (i) tiene \\(n\\) elementos y claramente no hay dos que sean congruentes entre sí (su diferencia, en valor absoluto, es menor que \\(n\\) y no nula), así que el Lema 5.4(ii) da el resultado. Para (ii): como \\(\\{r_1,\dots,r_n\\}\\) es sistema completo, si \\(i\ne j\\) entonces \\(r_i\not\equiv r_j\pmod n\\) (Lema 5.4). Como \\(\gcd(a,n)=1\\), la Proposición 5.1(vi) da \\(ar_i\not\equiv ar_j\pmod n\\), y por tanto \\(ar_i+b\not\equiv ar_j+b\pmod n\\). El Lema 5.4(ii) concluye que este conjunto (que tiene \\(n\\) elementos) es un sistema completo. (iii) es el caso particular de (ii) con \\(\\{r_1,\dots,r_n\\}=\\{0,1,\dots,n-1\\}\\). \\(\blacksquare\\)
 
+## Las tablas de suma y de producto de \\(\mathbb{Z}_n\\)
+
+Como cada clase de \\(\mathbb{Z}_n\\) tiene un único representante en \\(\\{0,1,\dots,n-1\\}\\) (Proposición 5.3), las dos operaciones de la Observación 5.2 caben completas en dos tablas de \\(n\times n\\): la **tabla aditiva**, cuya entrada en la fila \\(a\\) y la columna \\(b\\) es el residuo de \\(a+b\\) módulo \\(n\\), y la **tabla multiplicativa**, cuya entrada es el residuo de \\(ab\\). Para llenarlas a mano no hace falta operar cada par: en la tabla aditiva cada fila es la anterior recorrida un lugar a la izquierda, y en la multiplicativa la fila \\(a\\) se obtiene sumando \\(a\\) repetidamente, \\(0,\ a,\ 2a,\ 3a,\dots\\), y reduciendo módulo \\(n\\).
+
+**Ejemplo (tablas de \\(\mathbb{Z}_7\\)).** Tabla aditiva:
+
+| \\(+\\) | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **0** | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| **1** | 1 | 2 | 3 | 4 | 5 | 6 | 0 |
+| **2** | 2 | 3 | 4 | 5 | 6 | 0 | 1 |
+| **3** | 3 | 4 | 5 | 6 | 0 | 1 | 2 |
+| **4** | 4 | 5 | 6 | 0 | 1 | 2 | 3 |
+| **5** | 5 | 6 | 0 | 1 | 2 | 3 | 4 |
+| **6** | 6 | 0 | 1 | 2 | 3 | 4 | 5 |
+
+Tabla multiplicativa:
+
+| \\(\times\\) | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **1** | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| **2** | 0 | 2 | 4 | 6 | 1 | 3 | 5 |
+| **3** | 0 | 3 | 6 | 2 | 5 | 1 | 4 |
+| **4** | 0 | 4 | 1 | 5 | 2 | 6 | 3 |
+| **5** | 0 | 5 | 3 | 1 | 6 | 4 | 2 |
+| **6** | 0 | 6 | 5 | 4 | 3 | 2 | 1 |
+
+**Observación (lo que dicen las tablas).**
+
+1. Cada fila de la tabla aditiva contiene todos los residuos exactamente una vez, porque \\(\\{a,a+1,\dots,a+n-1\\}\\) es un sistema completo de residuos (Proposición 5.5(i)). En particular, cada fila tiene un único \\(0\\): todo \\(a\\) tiene un opuesto aditivo, \\(-a\equiv n-a\\).
+2. En la tabla multiplicativa, si \\(\gcd(a,n)=1\\), la fila de \\(a\\) es \\(\\{0,a,2a,\dots,(n-1)a\\}\\), otro sistema completo de residuos (Proposición 5.5(iii)). Contiene, entonces, exactamente un \\(1\\), y la columna donde aparece es el inverso de \\(a\\) (Sección 5.4). Cuando \\(n=p\\) es primo esto sucede en todas las filas no nulas, como se ve arriba en \\(\mathbb{Z}_7\\): \\(1^{-1}=1\\), \\(2^{-1}=4\\), \\(3^{-1}=5\\), \\(4^{-1}=2\\), \\(5^{-1}=3\\), \\(6^{-1}=6\\).
+3. Si \\(n\\) es compuesto, la tabla multiplicativa tiene filas sin \\(1\\) y con ceros fuera de la columna del \\(0\\). En \\(\mathbb{Z}_6\\):
+
+| \\(\times\\) | 0 | 1 | 2 | 3 | 4 | 5 |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **0** | 0 | 0 | 0 | 0 | 0 | 0 |
+| **1** | 0 | 1 | 2 | 3 | 4 | 5 |
+| **2** | 0 | 2 | 4 | 0 | 2 | 4 |
+| **3** | 0 | 3 | 0 | 3 | 0 | 3 |
+| **4** | 0 | 4 | 2 | 0 | 4 | 2 |
+| **5** | 0 | 5 | 4 | 3 | 2 | 1 |
+
+Las filas de \\(2\\), \\(3\\) y \\(4\\) no contienen al \\(1\\), y en ellas aparecen productos nulos de factores no nulos: \\(2\cdot3\equiv0\\), \\(3\cdot4\equiv0\pmod 6\\). Estos elementos son los *divisores de cero* que se estudian al final de la Sección 5.4.
+
 ## Aplicación: criterios de divisibilidad
 
 **Ejemplo 5.6 (criterios de divisibilidad por 3, 9 y 11; pruebas del nueve y del once).** Recordemos que un número con expresión decimal \\(a_ra_{r-1}\cdots a_1a_0\\) representa \\(n=a_r10^r+a_{r-1}10^{r-1}+\cdots+a_110+a_0\\).

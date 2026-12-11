@@ -40,3 +40,47 @@ Es decir, \\(x\equiv4\pmod7\\), lo que —expresado módulo \\(28\\), como pide 
 \\[ x\equiv4,\ 11,\ 18,\ 25 \pmod{28}. \\]
 
 Este ejemplo ilustra el principio general (Proposición 5.24): la congruencia \\(ax\equiv b\pmod n\\) siempre se reduce a una congruencia de la forma \\(x\equiv x_0\pmod{n/d}\\) (equivalentemente, a \\(d\\) clases residuales módulo \\(n\\)), lo que —junto con el resultado análogo para **sistemas** de tales congruencias— motiva directamente el Teorema Chino del Resto de la siguiente sección.
+
+## Base prima y base compuesta: divisores de cero
+
+**Definición.** Un entero \\(a\not\equiv0\pmod n\\) es un **divisor de cero módulo \\(n\\)** si existe \\(b\not\equiv0\pmod n\\) tal que \\(ab\equiv0\pmod n\\).
+
+**Proposición (unidades y divisores de cero).** *Sean \\(n>1\\), \\(a\not\equiv0\pmod n\\) y \\(d=\gcd(a,n)\\). Si \\(d=1\\), \\(a\\) es unidad y no es divisor de cero; si \\(d>1\\), \\(a\\) es divisor de cero y no es unidad.*
+
+*Demostración.* Si \\(d>1\\), sea \\(b=n/d\\). Entonces \\(0<b<n\\), así que \\(b\not\equiv0\\), y \\(ab=\frac ad\cdot n\equiv0\pmod n\\): \\(a\\) es divisor de cero, y por la Proposición 5.22 no es unidad. Si \\(d=1\\), \\(a\\) es unidad (Proposición 5.22), y si \\(ab\equiv0\\), al multiplicar por \\(a^{-1}\\) resulta \\(b\equiv0\\); luego \\(a\\) no es divisor de cero. \\(\blacksquare\\)
+
+**Corolario (base prima).** *Para \\(n>1\\), son equivalentes: (i) \\(n\\) es primo; (ii) toda clase no nula de \\(\mathbb{Z}_n\\) es unidad; (iii) \\(\mathbb{Z}_n\\) no tiene divisores de cero.*
+
+*Demostración.* (i)\\(\Rightarrow\\)(ii): si \\(n=p\\) es primo y \\(1\le a\le p-1\\), entonces \\(\gcd(a,p)=1\\). (ii)\\(\Rightarrow\\)(iii) es la proposición anterior. (iii)\\(\Rightarrow\\)(i): si \\(n=rs\\) con \\(1<r,s<n\\), entonces \\(r\cdot s\equiv0\pmod n\\) con \\(r,s\not\equiv0\\). \\(\blacksquare\\)
+
+En una base prima, por lo tanto, se puede cancelar y dividir entre cualquier elemento no nulo, como en los números racionales (en lenguaje algebraico, \\(\mathbb{Z}_p\\) es un *campo*). En una base compuesta conviven las unidades con los divisores de cero, y estos últimos no admiten inverso. Las tablas de \\(\mathbb{Z}_7\\) y \\(\mathbb{Z}_6\\) de la Sección 5.1 muestran las dos situaciones.
+
+**Cálculo del inverso sin tanteo.** Si \\(\gcd(a,n)=1\\), hay dos métodos analíticos para obtener \\(a^{-1}\\):
+
+1. **Algoritmo de Euclides extendido** (Sección 1.4): se obtienen \\(u,v\\) con \\(au+nv=1\\), y al reducir módulo \\(n\\), \\(a^{-1}\equiv u\\). Es el método de la demostración de la Proposición 5.22.
+2. **Teorema de Euler** (Teorema 5.10): como \\(a\cdot a^{\varphi(n)-1}=a^{\varphi(n)}\equiv1\\), se tiene \\(a^{-1}\equiv a^{\varphi(n)-1}\pmod n\\); si \\(n=p\\) es primo, \\(a^{-1}\equiv a^{p-2}\pmod p\\) (Fermat).
+
+Euclides es el más eficiente para módulos grandes; Euler exige conocer \\(\varphi(n)\\), es decir, la factorización de \\(n\\) (Sección 4.2).
+
+**Los tres casos de \\(ax\equiv c\pmod n\\).** Sea \\(a\not\equiv0\\) y \\(g=\gcd(a,n)\\). Según que el resultado \\(c\\) del producto sea el neutro multiplicativo, el neutro aditivo u otro valor, la Proposición 5.24 da:
+
+| | \\(g=1\\) (\\(a\\) es unidad) | \\(g>1\\) (\\(a\\) es divisor de cero) |
+|:-|:-|:-|
+| \\(ax\equiv1\\) | solución única: \\(x\equiv a^{-1}\\) | no tiene solución, pues \\(g\nmid1\\) |
+| \\(ax\equiv0\\) | solo la trivial: \\(x\equiv0\\) | \\(g\\) soluciones: \\(x\equiv0\pmod{n/g}\\), varias no triviales |
+| \\(ax\equiv c\\), \\(c\not\equiv0,1\\) | solución única: \\(x\equiv a^{-1}c\\) | hay solución si y solo si \\(g\mid c\\), y entonces son \\(g\\) |
+
+En el último caso con \\(g\mid c\\), se divide todo entre \\(g\\): la congruencia \\(\frac agx\equiv\frac cg\pmod{\frac ng}\\) tiene a \\(\frac ag\\) como unidad módulo \\(\frac ng\\), y su solución da las \\(g\\) soluciones módulo \\(n\\). En una base prima solo se presenta la primera columna.
+
+**Ejemplo (base prima: \\(n=31\\), \\(a=12\\)).** Euclides: \\(31=2\cdot12+7\\), \\(12=1\cdot7+5\\), \\(7=1\cdot5+2\\), \\(5=2\cdot2+1\\). Despejando hacia arriba,
+\\[ 1=5-2\cdot2=3\cdot5-2\cdot7=3\cdot12-5\cdot7=13\cdot12-5\cdot31, \\]
+así que \\(12^{-1}\equiv13\pmod{31}\\). Comprobación: \\(12\cdot13=156=5\cdot31+1\\); también \\(12^{29}\equiv13\pmod{31}\\), como predice Fermat. Entonces \\(12x\equiv1\\) da \\(x\equiv13\\); \\(12x\equiv0\\) solo tiene \\(x\equiv0\\); y \\(12x\equiv5\\) da \\(x\equiv13\cdot5=65\equiv3\pmod{31}\\) (en efecto, \\(12\cdot3=36=31+5\\)).
+
+**Ejemplo (base compuesta: \\(n=40\\)).** Con \\(a=7\\), \\(g=1\\): de \\(40=5\cdot7+5\\), \\(7=1\cdot5+2\\), \\(5=2\cdot2+1\\) se obtiene \\(1=3\cdot40-17\cdot7\\), así que \\(7^{-1}\equiv-17\equiv23\pmod{40}\\) (\\(7\cdot23=161=4\cdot40+1\\); con Euler, \\(\varphi(40)=16\\) y \\(7^{15}\equiv23\\)). La congruencia \\(7x\equiv9\\) tiene la única solución \\(x\equiv23\cdot9=207\equiv7\pmod{40}\\).
+
+Con \\(a=12\\), \\(g=\gcd(12,40)=4\\):
+
+- \\(12x\equiv1\pmod{40}\\) no tiene solución, porque \\(4\nmid1\\): \\(12\\) no tiene inverso.
+- \\(12x\equiv0\pmod{40}\\) equivale a \\(3x\equiv0\pmod{10}\\), es decir, \\(x\equiv0\pmod{10}\\): \\(x\equiv0,10,20,30\pmod{40}\\). Como \\(12\cdot10\equiv0\\) con \\(10\not\equiv0\\), \\(12\\) es divisor de cero.
+- \\(12x\equiv28\pmod{40}\\): como \\(4\mid28\\), equivale a \\(3x\equiv7\pmod{10}\\); con \\(3^{-1}\equiv7\pmod{10}\\), \\(x\equiv49\equiv9\pmod{10}\\), es decir, \\(x\equiv9,19,29,39\pmod{40}\\).
+- \\(12x\equiv7\pmod{40}\\) no tiene solución, porque \\(4\nmid7\\).
