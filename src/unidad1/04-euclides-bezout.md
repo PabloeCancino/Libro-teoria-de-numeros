@@ -35,6 +35,11 @@ donde la última igualdad usa la Proposición 1.19(ii). \\(\blacksquare\\)
 \\]
 El último residuo no nulo es \\(21\\), luego \\(\gcd(252,105)=21\\).
 
+<figure class="figura">
+<img src="../img/unidad1/euclides-cuadrados.svg" alt="Rectángulo de 252 por 105 cubierto con cuadrados: dos de lado 105, dos de lado 42 y dos de lado 21" width="620">
+<figcaption><strong>Figura 1.2.</strong> El algoritmo de Euclides del Ejemplo 1.26 visto como teselado. Cada división quita del rectángulo tantos cuadrados del lado menor como cabe, y el residuo es el lado del rectángulo que queda. El último cuadrado, de lado \(21=\gcd(252,105)\), cubre exactamente lo que sobra.</figcaption>
+</figure>
+
 ## El algoritmo de Euclides extendido
 
 Recorriendo las igualdades del algoritmo de Euclides **hacia atrás**, podemos expresar \\(r_n = \gcd(a,b)\\) explícitamente como combinación lineal entera de \\(a\\) y \\(b\\), obteniendo así una demostración *constructiva* de la identidad de Bézout (Corolario 1.17) y un método efectivo para calcular sus coeficientes.

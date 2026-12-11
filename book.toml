@@ -15,6 +15,7 @@ preferred-dark-theme = "navy"
 mathjax-support = true
 git-repository-url = "https://github.com/PabloeCancino/Libro-teoria-de-numeros"
 site-url = "/Libro-teoria-de-numeros/"
+additional-css = ["theme/figuras.css"]
 
 [output.html.search]
 enable = true

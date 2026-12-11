@@ -61,6 +61,11 @@ Por el Principio del Buen Orden, \\(S\\) tiene un elemento mínimo \\(r = a - bq
 
 **Ejemplo 1.14.** Al dividir \\(a=-37\\) entre \\(b=5\\): buscamos \\(q,r\\) con \\(-37 = 5q+r\\), \\(0\le r<5\\). Como \\(-37 = 5\cdot(-8) + 3\\), se tiene \\(q=-8\\), \\(r=3\\) (nótese que **no** es correcto tomar \\(q=-7\\), \\(r=-2\\), ya que el residuo debe ser no negativo).
 
+<figure class="figura">
+<img src="../img/unidad1/algoritmo-division.svg" alt="División de \(a=-37\) entre \(b=5\) sobre la recta numérica" width="720">
+<figcaption><strong>Figura 1.1.</strong> El cociente \(q=-8\) da el múltiplo \(qb=-40\), el mayor múltiplo de 5 que no rebasa a \(-37\). El residuo \(r=3\) es la distancia de \(-40\) a \(-37\) y por eso nunca es negativo.</figcaption>
+</figure>
+
 **Definición.** Dado \\(a \in \mathbb{Z}\\), decimos que \\(a\\) es **par** si el residuo de dividir \\(a\\) entre 2 es 0, e **impar** si el residuo es 1. Por el Teorema 1.12, todo entero es de una y solo una de estas dos clases: \\(a = 2k\\) (par) o \\(a=2k+1\\) (impar), para un único \\(k \in \mathbb{Z}\\).
 
 **Ejemplo 1.15 (una aplicación típica del algoritmo de la división).** Demostremos que el cuadrado de todo entero es de la forma \\(4k\\) o \\(4k+1\\) (nunca \\(4k+2\\) ni \\(4k+3\\)).

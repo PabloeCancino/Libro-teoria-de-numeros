@@ -37,6 +37,11 @@ Por tanto, \\(f\\) restringe a una biyección entre \\(\\{k\in\\{0,\dots,mn-1\\}
 
 **Ejemplo 4.16.** \\(\varphi(1000)=\varphi(2^3\cdot5^3)=1000\left(1-\frac12\right)\left(1-\frac15\right)=1000\cdot\frac12\cdot\frac45=400.\\)
 
+<figure class="figura">
+<img src="../img/unidad4/phi-euler.svg" alt="Gráfica de φ(n) para n de 1 a 100; los primos están sobre la recta φ(p) = p − 1" width="600">
+<figcaption><strong>Figura 4.1.</strong> Valores de \(\varphi(n)\) para \(1\le n\le100\). Los primos quedan sobre la recta \(\varphi(p)=p-1\) (Proposición 4.12 con \(e=1\)). Los números con muchos factores primos pequeños, como \(60\) y \(90\), caen muy abajo, como predice la fórmula del producto del Teorema 4.14.</figcaption>
+</figure>
+
 ## La identidad de Gauss
 
 **Teorema 4.17 (Gauss).** *Para todo \\(n\ge1\\),*

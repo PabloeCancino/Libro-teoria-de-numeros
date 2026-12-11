@@ -35,6 +35,11 @@ La demostración es **constructiva**: proporciona un algoritmo explícito para h
 2. Para cada \\(i\\), resuelva la congruencia lineal \\(N_ix_i\equiv1\pmod{n_i}\\) (por ejemplo, con el algoritmo de Euclides extendido, Sección 1.4).
 3. La solución es \\(x_0\equiv N_1x_1a_1+N_2x_2a_2+\cdots+N_rx_ra_r \pmod N\\).
 
+<figure class="figura">
+<img src="../img/unidad5/chino-resto-3-5.svg" alt="Cuadrícula de 3 por 5 donde cada entero de 0 a 14 ocupa la casilla de sus residuos módulo 3 y módulo 5" width="520">
+<figcaption><strong>Figura 5.3.</strong> El Teorema Chino del Resto con \(n_1=3\) y \(n_2=5\). Cada \(n\in\{0,\dots,14\}\) se coloca en la fila \(n\bmod3\) y la columna \(n\bmod5\). Al avanzar de uno en uno, \(n\) se mueve en diagonal y al salir por un borde reaparece por el opuesto; como \(\gcd(3,5)=1\), ocupa las 15 casillas sin repetir ninguna.</figcaption>
+</figure>
+
 **Ejemplo 5.28.** Ilustramos el algoritmo, junto con la técnica de **reducción previa** cuando los módulos originales no son coprimos entre sí, resolviendo el sistema
 \\[
 \begin{cases}
